@@ -15,7 +15,7 @@ public partial class App : System.Windows.Application
         DispatcherUnhandledException += (_, args) =>
         {
             WriteLog(args.Exception);
-            MessageBox.Show(
+            System.Windows.MessageBox.Show(
                 $"SNOWHUSH столкнулся с ошибкой. Диагностика сохранена здесь:\n{LogPath}\n\n{args.Exception.Message}",
                 "SNOWHUSH — ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             args.Handled = true;
@@ -36,7 +36,7 @@ public partial class App : System.Windows.Application
         catch (Exception ex)
         {
             WriteLog(ex);
-            MessageBox.Show(
+            System.Windows.MessageBox.Show(
                 $"Не удалось запустить SNOWHUSH. Отчёт сохранён здесь:\n{LogPath}\n\n{ex}",
                 "SNOWHUSH — запуск не удался", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
