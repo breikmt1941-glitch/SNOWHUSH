@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Windows.Threading;
@@ -30,7 +31,7 @@ public partial class MainWindow : Window
         {
             f.Y+=f.Speed*dt; f.X+=Math.Sin((f.Y+f.Phase)*.012)*18*dt;
             if(f.Y>h+8){f.Y=-8;f.X=random.NextDouble()*w;}
-            var dot=new Ellipse{Width=f.Size,Height=f.Size,Fill=new SolidColorBrush(Color.FromArgb((byte)random.Next(170,245),255,255,255))};
+            var dot=new Ellipse{Width=f.Size,Height=f.Size,Fill=new SolidColorBrush(System.Windows.Media.Color.FromArgb((byte)random.Next(170,245),255,255,255))};
             Canvas.SetLeft(dot,f.X);Canvas.SetTop(dot,f.Y);SnowCanvas.Children.Add(dot);
         }
     }
