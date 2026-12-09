@@ -3,23 +3,44 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   build:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Publish self-contained Windows x64
-        run: dotnet publish src/Snowhush/Snowhush.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
-      - name: Package
-        run: Compress-Archive -Path publish/* -DestinationPath SNOWHUSH-win-x64.zip
+
+      - name: Restore and publish self-contained Windows x64
+        shell: pwsh
+        run: |
+          dotnet publish src/Snowhush/Snowhush.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o publish
+          if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXITCODE" }
+          if (!(Test-Path "publish/SNOWHUSH.exe")) { throw "SNOWHUSH.exe was not produced" }
+          $exe = Get-Item "publish/SNOWHUSH.exe"
+          if ($exe.Length -lt 1000000) { throw "SNOWHUSH.exe is unexpectedly small ($($exe.Length) bytes)" }
+          Write-Host "Verified executable: $($exe.FullName), $($exe.Length) bytes"
+
+      - name: Package and verify ZIP
+        shell: pwsh
+        run: |
+          Compress-Archive -Path publish/* -DestinationPath SNOWHUSH-win-x64.zip -Force
+          $zip = Get-Item "SNOWHUSH-win-x64.zip"
+          if ($zip.Length -lt 1000000) { throw "ZIP archive is unexpectedly small" }
+          $check = Join-Path $env:RUNNER_TEMP "snowhush-zip-check"
+          Expand-Archive -Path $zip.FullName -DestinationPath $check -Force
+          if (!(Test-Path (Join-Path $check "SNOWHUSH.exe"))) { throw "SNOWHUSH.exe is missing from ZIP" }
+          Write-Host "Verified package: $($zip.Length) bytes"
+
       - uses: actions/upload-artifact@v4
         with:
           name: SNOWHUSH-win-x64
           path: SNOWHUSH-win-x64.zip
           if-no-files-found: error
-# Re-trigger build after fixing the WPF Application type.
+          retention-days: 14
