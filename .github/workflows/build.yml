@@ -22,3 +22,4 @@ jobs:
           name: SNOWHUSH-win-x64
           path: SNOWHUSH-win-x64.zip
           if-no-files-found: error
+# Re-trigger build after fixing the WPF Application type.
