@@ -80,7 +80,7 @@ public sealed class SettingsWindow : Window
             Text = initial.ToString(format == "P0" ? "P0" : format == "0" ? "0" : "0.0"),
             FontSize = 12,
             FontWeight = FontWeights.SemiBold,
-            HorizontalAlignment = HorizontalAlignment.Right
+            HorizontalAlignment = System.Windows.HorizontalAlignment.Right
         };
         DockPanel.SetDock(valueText, Dock.Right);
         heading.Children.Add(valueText);
