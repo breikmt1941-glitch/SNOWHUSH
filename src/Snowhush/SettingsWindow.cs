@@ -47,7 +47,7 @@ public sealed class SettingsWindow : Window
         AddSlider(panel, "Размер снежинок", 0.5, 2.5, _settings.Size,
             value => _settings.Size = value, "0.0×");
 
-        var interaction = new CheckBox
+        var interaction = new System.Windows.Controls.CheckBox
         {
             Content = "Снег реагирует на движение курсора",
             IsChecked = _settings.CursorInteraction,
