@@ -40,7 +40,7 @@ public partial class MainWindow : Window
     private readonly Forms.NotifyIcon _trayIcon;
     private readonly Polygon _snowDrift = new()
     {
-        Fill = new SolidColorBrush(Color.FromArgb(95, 245, 250, 255)),
+        Fill = new SolidColorBrush(System.Windows.Media.Color.FromArgb(95, 245, 250, 255)),
         StrokeThickness = 0,
         IsHitTestVisible = false
     };
@@ -149,7 +149,7 @@ public partial class MainWindow : Window
             {
                 Width = size,
                 Height = size,
-                Fill = Brushes.White,
+                Fill = System.Windows.Media.Brushes.White,
                 Opacity = _settings.Opacity,
                 IsHitTestVisible = false
             };
@@ -225,7 +225,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private static string SettingsPath => Path.Combine(
+    private static string SettingsPath => System.IO.Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "SNOWHUSH", "settings.json");
 
@@ -244,7 +244,7 @@ public partial class MainWindow : Window
     {
         try
         {
-            var directory = Path.GetDirectoryName(SettingsPath)!;
+            var directory = System.IO.Path.GetDirectoryName(SettingsPath)!;
             Directory.CreateDirectory(directory);
             File.WriteAllText(SettingsPath, JsonSerializer.Serialize(_settings, new JsonSerializerOptions { WriteIndented = true }));
         }
