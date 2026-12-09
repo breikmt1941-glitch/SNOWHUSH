@@ -1,20 +1,22 @@
 # SNOWHUSH
 
-A lightweight Windows 11 desktop snow overlay.
+A self-contained Windows 11 desktop snowfall overlay.
+
+## Included
+
+- Transparent, click-through snowfall overlay across the virtual desktop.
+- System-tray icon with Settings, Clear Snow, and Exit commands.
+- Live controls for flake density, falling speed, opacity, and size.
+- Optional cursor interaction that gently pushes flakes away.
+- Settings saved in the current Windows user profile.
+- Startup and crash diagnostics written to `%LOCALAPPDATA%\SNOWHUSH\startup.log`.
 
 ## Build
 
-GitHub Actions builds a self-contained Windows x64 ZIP when changes are pushed to `main`. Open **Actions**, select the latest successful **Build SNOWHUSH** run, and download the `SNOWHUSH-win-x64` artifact.
+Pushes to `main` trigger the **Build SNOWHUSH** GitHub Actions workflow. The workflow publishes a self-contained Windows x64 executable, verifies that the EXE exists, packages it, extracts the ZIP again, and verifies the EXE is present in the archive.
 
-## First milestone
+The published ZIP does not require Python or a separately installed .NET runtime.
 
-- Transparent, click-through desktop overlay
-- Animated snowfall and cursor interaction
-- System-tray menu and basic settings
-- Optional Windows startup integration
+## Current limitations
 
-Snow accumulation on individual window edges, taskbar elements, and icons is planned for a later milestone and is not included yet.
-
-## Development
-
-Requires Windows 10/11 and the .NET 8 SDK. The published ZIP is self-contained and does not require the .NET runtime.
+Snow is animated over the desktop and reacts to the cursor. Realistic accumulation on individual window frames, taskbar surfaces, and desktop icons is not implemented in this build. Windows startup registration is also not enabled yet.
