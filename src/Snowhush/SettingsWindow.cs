@@ -70,14 +70,14 @@ public sealed class SettingsWindow : Window
         Content = panel;
     }
 
-    private void AddSlider(Panel panel, string title, double min, double max,
+    private void AddSlider(StackPanel panel, string title, double min, double max,
         double initial, Action<double> update, string format)
     {
         var heading = new DockPanel { Margin = new Thickness(0, 7, 0, 3) };
         heading.Children.Add(new TextBlock { Text = title, FontSize = 13 });
         var valueText = new TextBlock
         {
-            Text = initial.ToString(format == "P0" ? "P0" : "0.0"),
+            Text = initial.ToString(format == "P0" ? "P0" : format == "0" ? "0" : "0.0"),
             FontSize = 12,
             FontWeight = FontWeights.SemiBold,
             HorizontalAlignment = HorizontalAlignment.Right
